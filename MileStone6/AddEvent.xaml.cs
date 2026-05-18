@@ -1,6 +1,4 @@
-﻿using Calendar;
-using System;
-using System.Windows;
+﻿using System.Windows;
 
 namespace MileStone6Presenter
 {
@@ -21,7 +19,7 @@ namespace MileStone6Presenter
             p = presFromEvents;
 
             if (sourceEventWindow != null)
-            {          
+            {
                 this.sourceDisplayWindow = sourceEventWindow;
                 // Safely disable button if it exists in XAML
                 if (sourceDisplayWindow != null) CloseButton.IsEnabled = false;
@@ -115,7 +113,7 @@ namespace MileStone6Presenter
         {
             if (sourceDisplayWindow == null)
             {
-                MainWindow mw = new MainWindow();
+                MainWindow mw = new MainWindow(_databasePath);
                 mw.Show();
                 this.Close();
             }
@@ -125,18 +123,28 @@ namespace MileStone6Presenter
                 sourceDisplayWindow.ReturnToDisplayWindow(p);
                 this.Close();
             }
-           
+
         }
 
         private void Submit_Click(object sender, RoutedEventArgs e)
         {
-            if (eventDate.SelectedDate.HasValue)
+            if (eventDate.SelectedDate.HasValue && eventCategory.SelectedIndex >= 0 && !string.IsNullOrEmpty(eventDuration.Text) && !string.IsNullOrEmpty(eventDetails.Text))
             {
-                p.AddEvent(eventDate.SelectedDate.Value, eventCategory.SelectedIndex, eventDuration.Text, eventDetails.Text);
+                string FullDate = $"{eventDate.Text.Trim()} {TimeBox.Text.Trim()}";
+                if (FullDate[0] != '1') FullDate = "0" + FullDate;
+                if (!DateTime.TryParseExact(FullDate, "MM/dd/yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None, out DateTime submittedDate))
+                {
+                    ShowError("Please provide proper date and time format.");
+                    return;
+                }
+                else
+                {
+                    p.AddEvent(submittedDate, eventCategory.SelectedIndex, eventDuration.Text, eventDetails.Text);
+                }
             }
             else
             {
-                ShowError("Please select a date.");
+                ShowError("Please fill out all fields.");
             }
         }
 
@@ -157,6 +165,18 @@ namespace MileStone6Presenter
             this.p = presfromCat;
             EventGrid.IsHitTestVisible = true;
             eventCategory.ItemsSource = p.GetCategoryNames();
+        }
+
+        private void TextBox_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            if (TimeBox.Text.Length == 0)
+            {
+                TimePlaceholder.Visibility = Visibility.Visible;
+            }
+            else if (TimeBox.Text.Length == 1)
+            {
+                TimePlaceholder.Visibility = Visibility.Hidden;
+            }
         }
     }
 }

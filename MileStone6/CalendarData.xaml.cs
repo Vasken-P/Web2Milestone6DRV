@@ -21,6 +21,9 @@ namespace MileStone6Presenter
             _databasePath = databasePath;
             p = presenter;
             SetUpBaseGrid();
+
+            CategorySelector.ItemsSource = p.GetCategoryNames();
+            CategorySelector.DisplayMemberPath = "Description";
         }
 
         private void ToAddEventButton_Click(object sender, RoutedEventArgs e)
@@ -127,7 +130,7 @@ namespace MileStone6Presenter
 
         private void CancelButton_CLicked(object sender, RoutedEventArgs e)
         {
-            MainWindow mw = new MainWindow();
+            MainWindow mw = new MainWindow(_databasePath);
             mw.Show();
             this.Close();
         }
@@ -191,6 +194,16 @@ namespace MileStone6Presenter
             DurationInMinsCol.CellStyle = rightAligned;
             BusyTimeCol.CellStyle = rightAligned;
             DetailsCol.CellStyle = rightAligned;
+        }
+
+        private void CategoryFilteerToggle_Checked(object sender, RoutedEventArgs e)
+        {
+            CategorySelector.IsEnabled = true;
+        }
+        private void CategoryFilteerToggle_Unchecked(object sender, RoutedEventArgs e)
+        {
+            CategorySelector.IsEnabled = false;
+            CategorySelector.SelectedIndex = -1;
         }
     }
 }

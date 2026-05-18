@@ -1,7 +1,5 @@
-﻿using System;
+﻿using Microsoft.Win32;
 using System.Windows;
-using Microsoft.Win32;
-using Calendar;
 
 namespace MileStone6Presenter
 {
@@ -11,31 +9,59 @@ namespace MileStone6Presenter
     public partial class MainWindow : Window, ViewInterface
     {
         private Presenter _presenter;
-        private string _databasePath;
+        private string _databasePath = "";
 
         public MainWindow()
         {
             InitializeComponent();
-
-            // First time setup logic
-            SaveFileDialog dialog = new SaveFileDialog();
-            dialog.Title = "Choose or create a database file";
-            dialog.Filter = "Database files (*.db)|*.db";
-            dialog.FileName = "MyCalendar.db";
-
-            bool? result = dialog.ShowDialog();
-
-            if (result == true)
+            while (_databasePath == "")
             {
-                _databasePath = dialog.FileName;
-                _presenter = new Presenter(this, _databasePath);
-                MessageBox.Show("File selected: " + _databasePath);
+                // First time setup logic
+                SaveFileDialog dialog = new SaveFileDialog();
+                dialog.Title = "Choose or create a database file";
+                dialog.Filter = "Database files (*.db)|*.db";
+                dialog.FileName = "MyCalendar.db";
+
+                bool? result = dialog.ShowDialog();
+                if (result == true)
+                {
+                    _databasePath = dialog.FileName;
+
+                    MessageBox.Show("File selected: " + _databasePath);
+                }
+                else
+                {
+                    MessageBox.Show("You must select a file to continue.");
+                }
             }
-            else
+            _presenter = new Presenter(this, _databasePath);
+        }
+        public MainWindow(string? databasepath = "")
+        {
+            InitializeComponent();
+            _databasePath = databasepath;
+
+            while (_databasePath == "")
             {
-                MessageBox.Show("You must select a file to continue.");
-                this.Close();
+                // First time setup logic
+                SaveFileDialog dialog = new SaveFileDialog();
+                dialog.Title = "Choose or create a database file";
+                dialog.Filter = "Database files (*.db)|*.db";
+                dialog.FileName = "MyCalendar.db";
+
+                bool? result = dialog.ShowDialog();
+                if (result == true)
+                {
+                    _databasePath = dialog.FileName;
+
+                    MessageBox.Show("File selected: " + _databasePath);
+                }
+                else
+                {
+                    MessageBox.Show("You must select a file to continue.");
+                }
             }
+            _presenter = new Presenter(this, _databasePath);
         }
 
         private void ToLeaveButton_Clicked(object sender, RoutedEventArgs e)

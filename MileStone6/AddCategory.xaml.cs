@@ -8,11 +8,13 @@ namespace MileStone6Presenter
     {
         public Presenter p;
         public AddEvent sourceEventWindow = null;
+        private string _databasepath;
 
         public AddCategory(AddEvent sourceEventWindow, Presenter presFromEvents, string databasePath)
         {
             InitializeComponent();
             p = presFromEvents;
+            _databasepath = databasePath;
             
             if (sourceEventWindow != null)
             {
@@ -81,7 +83,7 @@ namespace MileStone6Presenter
             }
             else
             {
-                MainWindow mw = new MainWindow();
+                MainWindow mw = new MainWindow(_databasepath);
                 mw.Show();
                 this.Close();
             }

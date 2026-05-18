@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:MileStone6Presenter"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800" MinHeight="450" MinWidth="400">
+        Title="MainWindow" MinHeight="506" MinWidth="900">
 
     <Grid Background="LightSteelBlue" x:Name="DisplayGrid">
 
@@ -37,7 +37,7 @@
 
             </Border>
             
-            <Border Grid.Column="0" Grid.RowSpan="3" BorderBrush="Black" BorderThickness="5" HorizontalAlignment="Center"  Margin="135 10,0,0" CornerRadius="2.5" MinWidth="130">
+            <Border Grid.Column="0" Grid.RowSpan="3" BorderBrush="Black" BorderThickness="5" HorizontalAlignment="Center"  Margin="135 10,0,0" CornerRadius="2.5" MinWidth="130" Width="130">
                 <StackPanel Background="White">
                     <TextBlock Text="Summary" TextAlignment="Center" FontSize="12" TextWrapping="Wrap" Margin="0 0 0 5"/>
                     <CheckBox x:Name="CategorySummary" Content="By Caegory" FontSize="15" HorizontalAlignment="Center"/>
@@ -47,19 +47,19 @@
 
             <Button Background="LightGreen" Content="New Event" FontSize="15"  Padding="10 0" Grid.Row="2" Grid.Column="1" MinWidth="75" BorderBrush="Black" BorderThickness="3" HorizontalAlignment="Center" Click="ConveniantAddEventButton_Click"></Button>
 
-            <Border Grid.Column="2" Grid.RowSpan="4" BorderBrush="Black" BorderThickness="5" Margin="50 10 50 0" CornerRadius="2.5">
+            <Border Grid.Column="2" Grid.RowSpan="4" BorderBrush="Black" BorderThickness="5" Margin="50 10 50 -10" CornerRadius="2.5">
                 <StackPanel Grid.RowSpan="4" Background="White">
                     <TextBlock Text="Filter" TextAlignment="Center" FontSize="12" TextWrapping="Wrap" Margin="0 0 0 5"/>
-                    <DatePicker x:Name="MinDate" Width="150" Height="20"/>
-                    <DatePicker x:Name="MaxDate" Width="150" Height="20" Margin="0 5"/>
+                    <DatePicker x:Name="MinDate" Margin="15 0"/>
+                    <DatePicker x:Name="MaxDate" Margin="15 5 15 5"/>
 
                     <Grid Margin="20 0">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition></ColumnDefinition>
                             <ColumnDefinition></ColumnDefinition>
                         </Grid.ColumnDefinitions>
-                        <RadioButton x:Name="CategoryFilteerToggle" Margin="0 .75 0 0"/>
-                        <ComboBox x:Name="CategorySelector" VerticalContentAlignment="Center" Margin="20 0 0 0" Height="15" Grid.ColumnSpan="2" IsEnabled="False"></ComboBox>
+                        <CheckBox x:Name="CategoryFilteerToggle" Checked="CategoryFilteerToggle_Checked" Unchecked="CategoryFilteerToggle_Unchecked"/>
+                        <ComboBox x:Name="CategorySelector" VerticalContentAlignment="Center" Margin="20 0 -5 0" Height="15" Grid.ColumnSpan="2" IsEnabled="False" MaxDropDownHeight="50"></ComboBox>
                     </Grid>
                 </StackPanel>
             </Border>
@@ -83,7 +83,7 @@
                     <Button Content="Scrap Calendar" Grid.Column="2" Margin="5 0" Background="LightPink"></Button>
 
                 </Grid>
-                <DataGrid Name="EventDataGrid" AutoGenerateColumns="False">
+                <DataGrid Name="EventDataGrid" AutoGenerateColumns="False" FontSize="12">
                 </DataGrid>
             </StackPanel>
 

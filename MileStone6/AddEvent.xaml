@@ -40,7 +40,11 @@
                         <ComboBox x:Name="eventCategory" Grid.Column="1" Grid.Row="2" Margin="10" FontSize="15"  VerticalContentAlignment="Center"></ComboBox>
 
                         <TextBlock FontSize="25" Margin="15" Grid.Row="3">Date:</TextBlock>
-                        <DatePicker x:Name="eventDate" Grid.Row="3" Grid.Column="1" Margin="5" FontSize="15"  VerticalContentAlignment="Center" BorderBrush="Transparent" BorderThickness="5"></DatePicker>
+                        <StackPanel Grid.Row="3" Grid.Column="1">
+                           <DatePicker x:Name="eventDate" Margin="8 0" FontSize="15" VerticalContentAlignment="Center" SelectedDateFormat="Short"></DatePicker>
+                            <TextBox x:Name="TimeBox" Margin="36 0" FontSize="12" VerticalContentAlignment="Center" TextAlignment="Center" FontWeight="ExtraLight" TextChanged="TextBox_TextChanged"></TextBox>
+                            <TextBlock x:Name="TimePlaceholder" FontSize="12" Margin="36 -17 36 0" TextAlignment="Center" FontWeight="ExtraLight" IsHitTestVisible="False">hh : mm</TextBlock>
+                        </StackPanel>
 
                         <TextBlock FontSize="25" Margin="15" Grid.Row="4">Duration:</TextBlock>
                         <TextBox x:Name="eventDuration" Grid.Row="4" Grid.Column="1" Margin="5" FontSize="15" TextAlignment="Center" VerticalContentAlignment="Center" BorderBrush="Transparent" BorderThickness="5"></TextBox>
