@@ -13,17 +13,19 @@
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
 
         <Button Background="DarkOrange" Content="X" Width="50" Height="50" Padding="10" Margin="10" VerticalAlignment="Top" HorizontalAlignment="Right" FontSize="20"  Click="ToLeaveButton_Clicked"></Button>
 
         <StackPanel Margin="20">
-            <TextBox Padding="10" Text="Welcome to your own Calendar App" TextAlignment="Center" Width=" 250" Height="75" FontSize="20" TextWrapping="Wrap"></TextBox>
+            <TextBox Padding="10" Text="Welcome to your Calendar" TextAlignment="Center" Width=" 250" Height="50" FontSize="15" TextWrapping="Wrap"></TextBox>
             <TextBox Text="Where to?" TextAlignment="Center" Width=" 100" Height=" 25" FontSize="15" TextWrapping="Wrap"></TextBox>
 
         </StackPanel>
         <Button Background="IndianRed" Padding="10" Content="Add Event" Width=" 200" Height="75" FontSize="20" Grid.Row="1" Click="ToAddEventButton_Click"></Button>
         <Button Background="PaleGreen" Padding="10" Content="Add Category" Width=" 200" Height="75" FontSize="20" Grid.Row="2" Click="ToAddCategoryButton_Click"></Button>
+        <Button Background="LightSkyBlue" Padding="10" Content="View Calendar" Width=" 200" Height="75" FontSize="20" Grid.Row="3" Click="ToViewCalendarButton_Click"></Button>
 
     </Grid>
 </Window>

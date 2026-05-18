@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Calendar;
+using System;
 using System.Windows;
 
 namespace MileStone6Presenter
@@ -11,13 +12,25 @@ namespace MileStone6Presenter
         private string defaultDate = DateTime.Today.ToString("dd-MM-yyyy");
         private string _databasePath;
         private Presenter p;
+        public CalendarData sourceDisplayWindow = null;
 
-        public AddEvent(string databasePath)
+
+        public AddEvent(CalendarData sourceEventWindow, Presenter presFromEvents, string databasePath)
         {
             InitializeComponent();
-            _databasePath = databasePath;
-            p = new Presenter(this, databasePath);
+            if (sourceEventWindow != null && presFromEvents != null)
+            {
+                p = presFromEvents;
+                this.sourceDisplayWindow = sourceEventWindow;
+                // Safely disable button if it exists in XAML
+                if (sourceDisplayWindow != null) CloseButton.IsEnabled = false;
+            }
+            else
+            {
+                p = new Presenter(this, databasePath);
+            }
             eventCategory.ItemsSource = p.GetCategoryNames();
+            eventCategory.DisplayMemberPath = "Description";
 
             // Set default date picker value
             eventDate.SelectedDate = DateTime.ParseExact(defaultDate, "dd-MM-yyyy", System.Globalization.CultureInfo.InvariantCulture);
@@ -100,13 +113,6 @@ namespace MileStone6Presenter
             }
         }
 
-        public void ToCategoryWindowFromEvents()
-        {
-            EventGrid.IsHitTestVisible = false;
-            AddCategory w = new AddCategory(this, p, _databasePath);
-            w.Show();
-        }
-
         private void CancelButton_CLicked(object sender, RoutedEventArgs e)
         {
             MainWindow mw = new MainWindow();
@@ -133,7 +139,9 @@ namespace MileStone6Presenter
 
         private void ConveniantAddCatButton_Click(object sender, RoutedEventArgs e)
         {
-            p.ToCategoryWindow();
+            EventGrid.IsHitTestVisible = false;
+            AddCategory w = new AddCategory(this, p, _databasePath);
+            w.Show();
         }
 
         public void ReturnToEventsWindow(Presenter presfromCat)

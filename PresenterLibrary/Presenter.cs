@@ -1,15 +1,11 @@
 ﻿using Calendar;
 namespace MileStone6Presenter
 {
- 
+
     public class Presenter
     {
         private readonly ViewInterface _view;
         private HomeCalendar _calendar;
-
-
-
-
 
         private List<string> _typenames;
         private List<string> _categorynames;
@@ -24,7 +20,7 @@ namespace MileStone6Presenter
         /// </remarks>
 
 
-        public Presenter(ViewInterface v,string databasePath)
+        public Presenter(ViewInterface v, string databasePath)
         {
             _view = v;
 
@@ -38,7 +34,7 @@ namespace MileStone6Presenter
             _typenames = new List<string>();
             _categorynames = new List<string>();
 
-        
+
         }
 
 
@@ -71,20 +67,11 @@ namespace MileStone6Presenter
                 return;
             }
 
-            foreach (Category category in _calendar.categories.List())
-            {
-                if (category.Description.ToLower() == description.ToLower())
-                {
-                    // Instead of failing... pretend it's fine for now
-                    _view.ShowMessage("Category added");
-                    _view.ResetFields();
-                    return;
-                }
-            }
-
-     
-
+            _calendar.categories.Add(description, (Category.CategoryType)type);
+            _view.ShowMessage("Category added");
+            _view.ResetFields();
         }
+
         /// <summary>
         /// Deletes a category from the calendar.
         /// </summary>
@@ -182,14 +169,6 @@ namespace MileStone6Presenter
         }
 
         /// <summary>
-        /// Requests the view to open the category window.
-        /// </summary>
-
-        public void ToCategoryWindow()
-        {
-            _view.ToCategoryWindowFromEvents();
-        }
-        /// <summary>
         /// Deletes an event from the calendar.
         /// </summary>
         /// <param name="id">The ID of the event to delete.</param>
@@ -206,7 +185,7 @@ namespace MileStone6Presenter
             _view.AskToLeave();
         }
 
-        
+
         /// <summary>
         /// Closes the database connection.
         /// </summary>

@@ -37,22 +37,6 @@ namespace MileStone6Presenter
             }
         }
 
-   
-        private void ToAddCategoryButton_Click(object sender, RoutedEventArgs e)
-        {
-            // Fixed: Removed duplicate variable declaration from merge
-            AddCategory w = new AddCategory(null, null, _databasePath);
-            w.Show();
-            this.Close();
-        }
-
-        private void ToAddEventButton_Click(object sender, RoutedEventArgs e)
-        {
-            AddEvent w = new AddEvent(_databasePath);
-            w.Show();
-            this.Close();
-        }
-
         private void ToLeaveButton_Clicked(object sender, RoutedEventArgs e)
         {
             AskToLeave();
@@ -143,5 +127,26 @@ namespace MileStone6Presenter
             this.Close();
         }
 
+        private void ToAddCategoryButton_Click(object sender, RoutedEventArgs e)
+        {
+            // Fixed: Removed duplicate variable declaration from merge
+            AddCategory w = new AddCategory(null, null, _databasePath);
+            w.Show();
+            this.Close();
+        }
+
+        private void ToAddEventButton_Click(object sender, RoutedEventArgs e)
+        {
+            AddEvent w = new AddEvent(null, null, _databasePath);
+            w.Show();
+            this.Close();
+        }
+
+        public void ToViewCalendarButton_Click()
+        {
+            CalendarData w = new CalendarData(_databasePath);
+            w.Show();
+            this.Close();
+        }
     }
 }
