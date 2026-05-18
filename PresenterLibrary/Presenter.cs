@@ -116,7 +116,10 @@ namespace MileStone6Presenter
         //========================
         // EVENT
         //========================
-
+        public List<Event> GetEventsList()
+        {
+           return _calendar.events.List();
+        }   
 
         /// <summary>
         /// Adds a new event to the calendar.

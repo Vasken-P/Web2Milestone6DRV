@@ -142,7 +142,7 @@ namespace MileStone6Presenter
             this.Close();
         }
 
-        public void ToViewCalendarButton_Click()
+        public void ToViewCalendarButton_Click(object sender, RoutedEventArgs e)
         {
             CalendarData w = new CalendarData(_databasePath);
             w.Show();
