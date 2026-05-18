@@ -15,11 +15,11 @@ namespace MileStone6Presenter
         private Presenter p;
         private string _databasePath;
 
-        public CalendarData(string databasePath)
+        public CalendarData(Presenter presenter, string databasePath)
         {
             InitializeComponent();
             _databasePath = databasePath;
-            p = new Presenter(this, databasePath);
+            p = presenter;
             SetUpBaseGrid();
         }
 

@@ -1,5 +1,6 @@
 using MileStone6Presenter;
-
+using System.Globalization;
+using Calendar;
 namespace TestThePresenter
 {
     public class TestView : ViewInterface
@@ -241,7 +242,7 @@ namespace TestThePresenter
                 Assert.True(view.calledShowMessage);
                 Assert.True(view.calledResetFields);
 
-                List<string> catlist = view.p.GetCategoryNames();
+                List<Calendar.Category> catlist = view.p.GetCategoryNames();
                 view.p.RemoveCategory(catlist.Count() - 1);
 
             }

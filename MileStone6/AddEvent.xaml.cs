@@ -18,17 +18,15 @@ namespace MileStone6Presenter
         public AddEvent(CalendarData sourceEventWindow, Presenter presFromEvents, string databasePath)
         {
             InitializeComponent();
-            if (sourceEventWindow != null && presFromEvents != null)
-            {
-                p = presFromEvents;
+            p = presFromEvents;
+
+            if (sourceEventWindow != null)
+            {          
                 this.sourceDisplayWindow = sourceEventWindow;
                 // Safely disable button if it exists in XAML
                 if (sourceDisplayWindow != null) CloseButton.IsEnabled = false;
             }
-            else
-            {
-                p = new Presenter(this, databasePath);
-            }
+
             eventCategory.ItemsSource = p.GetCategoryNames();
             eventCategory.DisplayMemberPath = "Description";
 
@@ -115,9 +113,19 @@ namespace MileStone6Presenter
 
         private void CancelButton_CLicked(object sender, RoutedEventArgs e)
         {
-            MainWindow mw = new MainWindow();
-            mw.Show();
-            this.Close();
+            if (sourceDisplayWindow == null)
+            {
+                MainWindow mw = new MainWindow();
+                mw.Show();
+                this.Close();
+            }
+            else
+            {
+                sourceDisplayWindow.Show();
+                sourceDisplayWindow.ReturnToDisplayWindow(p);
+                this.Close();
+            }
+           
         }
 
         private void Submit_Click(object sender, RoutedEventArgs e)

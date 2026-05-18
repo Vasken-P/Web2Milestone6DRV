@@ -12,10 +12,11 @@ namespace MileStone6Presenter
         public AddCategory(AddEvent sourceEventWindow, Presenter presFromEvents, string databasePath)
         {
             InitializeComponent();
-
-            if (sourceEventWindow != null && presFromEvents != null)
+            p = presFromEvents;
+            
+            if (sourceEventWindow != null)
             {
-                p = presFromEvents;
+                
                 this.sourceEventWindow = sourceEventWindow;
                 // Safely disable button if it exists in XAML
                 if (sourceEventWindow != null) CloseButton.IsEnabled = false;

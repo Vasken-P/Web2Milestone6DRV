@@ -8,8 +8,6 @@ namespace MileStone6Presenter
         private HomeCalendar _calendar;
 
         private List<string> _typenames;
-        private List<string> _categorynames;
-
         /// <summary>
         /// Creates a presenter and initializes the calendar database.
         /// </summary>
@@ -32,7 +30,6 @@ namespace MileStone6Presenter
             _calendar = new HomeCalendar(fullPath);
 
             _typenames = new List<string>();
-            _categorynames = new List<string>();
 
 
         }
@@ -67,7 +64,7 @@ namespace MileStone6Presenter
                 return;
             }
 
-            _calendar.categories.Add(description, (Category.CategoryType)type);
+            _calendar.categories.Add(description, (Category.CategoryType)type + 1);
             _view.ShowMessage("Category added");
             _view.ResetFields();
         }
@@ -104,22 +101,17 @@ namespace MileStone6Presenter
         /// <remarks>
         /// Used to populate dropdown lists in the view.
         /// </remarks>
-        public List<string> GetCategoryNames()
+        public List<Category> GetCategoryNames()
         {
-            _categorynames.Clear();
-            foreach (Category category in _calendar.categories.List())
-            {
-                _categorynames.Add(category.Description);
-            }
-            return _categorynames;
+            return _calendar.categories.List();
         }
         //========================
         // EVENT
         //========================
         public List<Event> GetEventsList()
         {
-           return _calendar.events.List();
-        }   
+            return _calendar.events.List();
+        }
 
         /// <summary>
         /// Adds a new event to the calendar.
@@ -165,7 +157,7 @@ namespace MileStone6Presenter
                 return;
             }
 
-            _calendar.events.Add(startingTime, categoryID, duration, details);
+            _calendar.events.Add(startingTime, categoryID + 1, duration, details);
 
             _view.ShowMessage($"{details} event has been added");
             _view.ResetFields();

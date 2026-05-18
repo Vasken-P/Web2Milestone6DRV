@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Windows;
 using Microsoft.Win32;
+using Calendar;
 
 namespace MileStone6Presenter
 {
@@ -130,21 +131,21 @@ namespace MileStone6Presenter
         private void ToAddCategoryButton_Click(object sender, RoutedEventArgs e)
         {
             // Fixed: Removed duplicate variable declaration from merge
-            AddCategory w = new AddCategory(null, null, _databasePath);
+            AddCategory w = new AddCategory(null, _presenter, _databasePath);
             w.Show();
             this.Close();
         }
 
         private void ToAddEventButton_Click(object sender, RoutedEventArgs e)
         {
-            AddEvent w = new AddEvent(null, null, _databasePath);
+            AddEvent w = new AddEvent(null, _presenter, _databasePath);
             w.Show();
             this.Close();
         }
 
         public void ToViewCalendarButton_Click(object sender, RoutedEventArgs e)
         {
-            CalendarData w = new CalendarData(_databasePath);
+            CalendarData w = new CalendarData(_presenter, _databasePath);
             w.Show();
             this.Close();
         }
