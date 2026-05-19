@@ -12,8 +12,8 @@
     Version="1.0.0.0" />
 
   <Properties>
-    <DisplayName>Installer</DisplayName>
-    <PublisherDisplayName>vaske</PublisherDisplayName>
+    <DisplayName>Corner&apos;s Calendar</DisplayName>
+    <PublisherDisplayName>CornerOfTheClass&amp;Co</PublisherDisplayName>
     <Logo>Images\StoreLogo.png</Logo>
   </Properties>
 
