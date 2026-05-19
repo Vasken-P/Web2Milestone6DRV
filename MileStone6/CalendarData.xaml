@@ -50,8 +50,8 @@
             <Border Grid.Column="2" Grid.RowSpan="4" BorderBrush="Black" BorderThickness="5" Margin="50 10 50 -10" CornerRadius="2.5">
                 <StackPanel Grid.RowSpan="4" Background="White">
                     <TextBlock Text="Filter" TextAlignment="Center" FontSize="12" TextWrapping="Wrap" Margin="0 0 0 5"/>
-                    <DatePicker x:Name="MinDate" Margin="15 0"/>
-                    <DatePicker x:Name="MaxDate" Margin="15 5 15 5"/>
+                    <DatePicker x:Name="MinDate" Margin="15 0" SelectedDateChanged="MinDate_SelectedDateChanged"/>
+                    <DatePicker x:Name="MaxDate" Margin="15 5 15 5" SelectedDateChanged="MaxDate_SelectedDateChanged"/>
 
                     <Grid Margin="20 0">
                         <Grid.ColumnDefinitions>
@@ -59,7 +59,7 @@
                             <ColumnDefinition></ColumnDefinition>
                         </Grid.ColumnDefinitions>
                         <CheckBox x:Name="CategoryFilteerToggle" Checked="CategoryFilteerToggle_Checked" Unchecked="CategoryFilteerToggle_Unchecked"/>
-                        <ComboBox x:Name="CategorySelector" VerticalContentAlignment="Center" Margin="20 0 -5 0" Height="15" Grid.ColumnSpan="2" IsEnabled="False" MaxDropDownHeight="50"></ComboBox>
+                        <ComboBox x:Name="CategorySelector" VerticalContentAlignment="Center" Margin="20 0 -5 0" Height="15" Grid.ColumnSpan="2" IsEnabled="False" MaxDropDownHeight="50" SelectionChanged="CategorySelector_SelectionChanged"></ComboBox>
                     </Grid>
                 </StackPanel>
             </Border>

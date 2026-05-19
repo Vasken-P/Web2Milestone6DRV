@@ -1,6 +1,5 @@
 ﻿using Calendar;
 using Microsoft.Win32;
-using System.Data.Common;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -20,10 +19,12 @@ namespace MileStone6Presenter
             InitializeComponent();
             _databasePath = databasePath;
             p = presenter;
-            SetUpBaseGrid();
 
             CategorySelector.ItemsSource = p.GetCategoryNames();
             CategorySelector.DisplayMemberPath = "Description";
+            CategorySelector.SelectedIndex = -1;
+
+            SetUpDataGrid();
         }
 
         private void ToAddEventButton_Click(object sender, RoutedEventArgs e)
@@ -36,6 +37,16 @@ namespace MileStone6Presenter
         private void ToLeaveButton_Clicked(object sender, RoutedEventArgs e)
         {
             p.Leaving();
+        }
+        // Closing & Navigation
+        public void AskToLeave()
+        {
+            MessageBoxResult result = MessageBox.Show("Would you like to leave?", "Exit", MessageBoxButton.OKCancel);
+            if (result == MessageBoxResult.OK)
+            {
+                this.Close();
+                return;
+            }
         }
 
         public void ConveniantAddCatButton_Click()
@@ -106,16 +117,6 @@ namespace MileStone6Presenter
             // No fields to reset on MainWindow
         }
 
-        // Closing & Navigation
-        public void AskToLeave()
-        {
-            MessageBoxResult result = MessageBox.Show("Would you like to leave?", "Exit", MessageBoxButton.OKCancel);
-            if (result == MessageBoxResult.OK)
-            {
-                this.Close();
-            }
-        }
-
         public void ConfirmUnsavedChanges()
         {
             MessageBox.Show("You have unsaved changes.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
@@ -138,12 +139,15 @@ namespace MileStone6Presenter
         {
             this.p = presfromCat;
             DisplayGrid.IsHitTestVisible = true;
-            SetUpBaseGrid();
+            SetUpDataGrid();
         }
 
-        public void SetUpBaseGrid()
+        public void SetUpDataGrid()
         {
-            List<Event> list = p.GetEventsList();
+            List<Event> list = p.GetEventsList(MinDate.SelectedDate, MaxDate.SelectedDate, CategorySelector.SelectedIndex + 1);
+            if (list.Count == 0)
+                ShowMessage("No events remaining");
+
             EventDataGrid.Columns.Clear();
             EventDataGrid.ItemsSource = list;
 
@@ -204,6 +208,19 @@ namespace MileStone6Presenter
         {
             CategorySelector.IsEnabled = false;
             CategorySelector.SelectedIndex = -1;
+            SetUpDataGrid();
+        }
+        private void CategorySelector_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            SetUpDataGrid();
+        }
+        private void MinDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+        {
+            SetUpDataGrid();
+        }
+        private void MaxDate_SelectedDateChanged(object sender, SelectionChangedEventArgs e)
+        {
+            SetUpDataGrid();
         }
     }
 }
