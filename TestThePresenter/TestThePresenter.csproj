@@ -7,7 +7,7 @@
 
     <IsPackable>false</IsPackable>
     <IsTestProject>true</IsTestProject>
-    <Platforms>AnyCPU;ARM32;x64</Platforms>
+    <Platforms>AnyCPU;ARM32;x64;x86</Platforms>
   </PropertyGroup>
 
   <ItemGroup>
