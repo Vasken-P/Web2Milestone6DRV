@@ -1,0 +1,176 @@
+Stories:
+	New features:
+		As a user,
+		I want to See my calendar data displayed neatly
+		so that i can get informed on my data in a convenient
+		
+		Acceptance Criteria:
+			the calendar data is displayed in a table,
+			and is easy to read
+		
+		
+		As a user,
+		I want to be able to filter calendar data by category
+		so that i can know which events are in each category
+		
+		Acceptance Criteria:
+			the calendar data can be filtered by category
+			and is displayed in a legible way
+		
+		
+		As a user,
+		I want to be able to filter calendar data by month of event time
+		so that i can know which events are in each month
+		
+		Acceptance Criteria:
+			the calendar data can be filtered by month
+			and is displayed in a legible way
+		
+		
+		As a user,
+		I want to be able to filter calendar data by month of event time and category
+		so that i can view my data in the most organised way possible
+		
+		Acceptance Criteria:
+			the calendar data can be filtered by month and category simultaneously
+			and is displayed in a legible way
+		
+		
+		As a user,
+		I want to be able to summarize calendar data by month of event time and category
+		so that i can view condensed information on the events selected and the duration they last
+		
+		Acceptance Criteria:
+			the calendar data can be filtered by month or category or both
+			and is displayed in a legible way
+			
+			
+		As a user,
+		I want to be able to be able to update event information
+		so that i can change my mind on events if im indecisive
+		
+		Acceptance Criteria:
+			the individual events can each be edited
+			and is redisplayed in a legible way
+			
+		
+		As a user,
+		I want to be able to be able to delete events
+		so that i can clear events that are mad irrelevent
+		
+		Acceptance Criteria:
+			the invidual events can each be deleted
+			and is redisplayed in a legible way
+			
+		
+		
+	Installer:	
+		As a developper,
+		I want to set up an installer on my project
+		so that users can use the app without needing prior software installed
+		
+		Acceptance Criteria:
+			the project is unit tested for success before it is pushed to master
+			
+			
+		As a Software Publishing Company,
+		I want to have my Name be on my product
+		So that users are aware of who created what they are using
+		
+		Acceptance Criteria:
+			The company name must be easily noticeable when using the calendar app
+		
+
+		
+	Icon(s):
+		As a Software Publishing Company,
+		I want to have a nifty icon for my product
+		So that users can view an icon and recognise that the app is running
+		
+		Acceptance Criteria:
+			The installer must employ the use of an icon to represent the app
+			
+		
+		As a Software Publishing Company,
+		I want to have an extra icon for my product
+		So that customisation of the viewed icon is possible if need be
+		
+		Acceptance Criteria:
+			There must be at least one extra icon used by the installer 
+		
+
+		
+	CI/CD:
+		As a developper,
+		I want to set up a script that runs unit tests on push to master
+		so that only functional code can be on main.
+		
+		Acceptance Criteria:
+			the project is unit tested for success before it is pushed to master
+			
+			
+		As a developer,
+		I want to set up the installer as an artifact
+		so that i can keep track of which version of the installer i am using
+		
+		Acceptance Criteria:
+			installer generates as an artifact (fixed, timestamped version of the software)
+			
+
+	
+	Polish:
+		As a user,
+		I want to only be forced to choose a calendar file once
+		so that i can keep using the app without losing focus
+		
+		Acceptance Criteria:
+			the application automatically opens a file select window only once (on startup)
+		
+		
+		As a user,
+		I want to be able to add the time of the event
+		so that i can pe precise on the time of day of my events
+		
+		Acceptance Criteria:
+			there is a smaller box below the date that accepts hh:mm format strings for time
+		
+		
+		As a user,
+		I want to be able to change the theme of the app
+		so that i can customise it to fit my preference
+		
+		Acceptance Criteria:
+			there is a selector on the main page that allows customisation of theme
+		
+		
+		As a developper,
+		i want dates, amounts and totals to be right-justified
+		so that the application has a stylistic convention
+			
+		Acceptance Criteria:
+			dates, amounts and totals are right-justified in each datagrid
+			
+			
+		As a user,
+		i want to be able to resize my window and maintain a visually pleasing layout
+		so that i can use something that looks good regardless of size
+			
+		Acceptance Criteria:
+			the elements on each window can grow and shrink based on container logic, while still looking nice
+		
+
+		As a user,
+		i want to select the event after one that i have deleted
+		so that i can still see where i am along the list of events
+			
+		Acceptance Criteria:
+			after a deletion, the selected item is the one that came after it (if any)
+			
+			
+		As a user,
+		i want to view the new event info after updating it without having to click it again
+		so that i can coveniantly confirm that my update went through
+		
+		Acceptance Criteria:
+			on update, the event info showed in the info section is the updates event data
+			

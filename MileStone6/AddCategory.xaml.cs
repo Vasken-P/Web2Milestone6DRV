@@ -1,24 +1,27 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows;
-
+using Calendar;
 namespace MileStone6Presenter
 {
     public partial class AddCategory : Window, ViewInterface
     {
         public Presenter p;
         public AddEvent sourceEventWindow = null;
+        private string _databasepath;
 
         public AddCategory(AddEvent sourceEventWindow, Presenter presFromEvents, string databasePath)
         {
             InitializeComponent();
-
-            if (sourceEventWindow != null && presFromEvents != null)
+            p = presFromEvents;
+            _databasepath = databasePath;
+            
+            if (sourceEventWindow != null)
             {
-                p = presFromEvents;
+                
                 this.sourceEventWindow = sourceEventWindow;
                 // Safely disable button if it exists in XAML
-                if (CloseButton != null) CloseButton.IsEnabled = false;
+                if (sourceEventWindow != null) CloseButton.IsEnabled = false;
             }
             else
             {
@@ -63,7 +66,7 @@ namespace MileStone6Presenter
 
         public int GetRepeatDays() => 0; // Not applicable
 
-        public void ToCategoryWindowFromEvents() { /* Already here */ }
+        public void ToAddEventWindowFromDisplay() { /* Already here */ }
 
         public void ConfirmUnsavedChanges()
         {
@@ -80,7 +83,7 @@ namespace MileStone6Presenter
             }
             else
             {
-                MainWindow mw = new MainWindow();
+                MainWindow mw = new MainWindow(_databasepath);
                 mw.Show();
                 this.Close();
             }
@@ -113,5 +116,6 @@ namespace MileStone6Presenter
         {
             return CategoryDescription.Text;
         }
+
     }
 }

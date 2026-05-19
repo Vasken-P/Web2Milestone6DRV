@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -20,6 +20,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PresenterLibrary\PresenterLibrary.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="HomeCalendar">
+      <HintPath>dlls\CalendarModel\HomeCalendar.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>

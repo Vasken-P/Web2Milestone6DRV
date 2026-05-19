@@ -4,8 +4,8 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net8.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
+	<UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
-    <UseWPF>true</UseWPF>
     <Platforms>AnyCPU;ARM32;x64</Platforms>
   </PropertyGroup>
 
@@ -16,6 +16,12 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PresenterLibrary\PresenterLibrary.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="HomeCalendar">
+      <HintPath>dlls\HomeCalendar\HomeCalendar.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
 </Project>

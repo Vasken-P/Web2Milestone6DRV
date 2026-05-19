@@ -1,5 +1,6 @@
 using MileStone6Presenter;
-
+using System.Globalization;
+using Calendar;
 namespace TestThePresenter
 {
     public class TestView : ViewInterface
@@ -241,7 +242,7 @@ namespace TestThePresenter
                 Assert.True(view.calledShowMessage);
                 Assert.True(view.calledResetFields);
 
-                List<string> catlist = view.p.GetCategoryNames();
+                List<Calendar.Category> catlist = view.p.GetCategoryNames();
                 view.p.RemoveCategory(catlist.Count() - 1);
 
             }
@@ -301,26 +302,6 @@ namespace TestThePresenter
 
                 //Assert
                 Assert.True(view.calledAskToLeave);
-            }
-
-            [Fact] //iffy unit test, ask Mrs Helen when possible
-            public void OpenCatWindowFromEventsWindowAndAddCategory()
-            {
-                //Arrange
-                TestView view = new TestView();
-                view.p = new Presenter(view, "TestDBFile.db");
-                view.calledToCategoryFromEvent = false;
-
-                //Act
-                view.p.ToCategoryWindow();
-                view.mockCategoryDescription = "ACategory";
-                view.mockCategoryType = 1;
-                view.p.AddCategory(view.mockCategoryDescription, view.mockCategoryType);
-
-                //Assert
-                List<string> catlist = view.p.GetCategoryNames();
-                Assert.True(view.calledToCategoryFromEvent);
-                view.p.RemoveCategory(catlist.Count() - 1);
             }
         }
     }
