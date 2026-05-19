@@ -105,12 +105,35 @@ namespace MileStone6Presenter
         {
             return _calendar.categories.List();
         }
+
         //========================
         // EVENT
         //========================
-        public List<Event> GetEventsList()
+        public List<Event> GetEventsList(DateTime? MinDate, DateTime? MaxDate, int SeekedCategoryName = -1)
         {
-            return _calendar.events.List();
+            List<Event> allEvents = _calendar.events.List();
+            if (MinDate is not null)
+            {
+                if (MaxDate is not null && MinDate > MaxDate)
+                {
+                    _view.ShowError("Minimum Date cannot be greater than maximum");
+                    return allEvents;
+                }
+
+                allEvents.RemoveAll(ev => ev.StartDateTime < MinDate);
+            }
+            if (MaxDate is not null)
+            {
+                allEvents.RemoveAll(ev => ev.StartDateTime > MaxDate);
+            }
+
+            if (SeekedCategoryName != 0)
+            {
+                allEvents.RemoveAll(ev => ev.Category != SeekedCategoryName);
+            }
+
+            return allEvents;
+
         }
 
         /// <summary>
