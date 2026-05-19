@@ -8,8 +8,8 @@
 
   <Identity
     Name="f7ed1bb9-a2a4-4389-a5cf-727dbfea5747"
-    Publisher="CN=CornerO&apos;TheClass"
-    Version="1.0.0.0" />
+    Publisher="CN=Vasken"
+    Version="1.0.1.0" />
 
   <Properties>
     <DisplayName>Corner&apos;s Calendar</DisplayName>
