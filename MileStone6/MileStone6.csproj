@@ -6,7 +6,7 @@
     <Nullable>enable</Nullable>
 	<UseWPF>true</UseWPF>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Platforms>AnyCPU;ARM32;x64</Platforms>
+    <Platforms>AnyCPU;ARM32;x64;x86</Platforms>
   </PropertyGroup>
 
   <ItemGroup>
