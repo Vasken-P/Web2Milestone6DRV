@@ -7,14 +7,14 @@
         mc:Ignorable="d"
         Title="MainWindow" MinHeight="506" MinWidth="900">
 
-    <Grid Background="LightSteelBlue" x:Name="DisplayGrid">
+    <Grid x:Name="DisplayGrid">
 
         <Grid.RowDefinitions>
             <RowDefinition Height="1*"></RowDefinition>
             <RowDefinition Height="3*"></RowDefinition>
         </Grid.RowDefinitions>
 
-        <Grid Background="LightSteelBlue">
+        <Grid>
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="*"></RowDefinition>
@@ -38,17 +38,17 @@
             </Border>
             
             <Border Grid.Column="0" Grid.RowSpan="3" BorderBrush="Black" BorderThickness="5" HorizontalAlignment="Center"  Margin="135 10,0,0" CornerRadius="2.5" MinWidth="130" Width="130">
-                <StackPanel Background="White">
+                <StackPanel x:Name="SummaryPanel" Background="White">
                     <TextBlock Text="Summary" TextAlignment="Center" FontSize="12" TextWrapping="Wrap" Margin="0 0 0 5"/>
                     <CheckBox x:Name="CategorySummary" Content="By Caegory" FontSize="15" HorizontalAlignment="Center"/>
                     <CheckBox x:Name="MonthSummary" Content="By Month" FontSize="15" HorizontalAlignment="Center" Margin="-10 10 0 0"/>
                 </StackPanel>
             </Border>
 
-            <Button Background="LightGreen" Content="New Event" FontSize="15"  Padding="10 0" Grid.Row="2" Grid.Column="1" MinWidth="75" BorderBrush="Black" BorderThickness="3" HorizontalAlignment="Center" Click="ConveniantAddEventButton_Click"></Button>
+            <Button x:Name="NewEventButton" Content="New Event" FontSize="15"  Padding="10 0" Grid.Row="2" Grid.Column="1" MinWidth="75" BorderBrush="Black" BorderThickness="3" HorizontalAlignment="Center" Click="ConveniantAddEventButton_Click"></Button>
 
             <Border Grid.Column="2" Grid.RowSpan="4" BorderBrush="Black" BorderThickness="5" Margin="50 10 50 -10" CornerRadius="2.5">
-                <StackPanel Grid.RowSpan="4" Background="White">
+                <StackPanel x:Name="FilterPanel" Grid.RowSpan="4" Background="White">
                     <TextBlock Text="Filter" TextAlignment="Center" FontSize="12" TextWrapping="Wrap" Margin="0 0 0 5"/>
                     <DatePicker x:Name="MinDate" Margin="15 0" SelectedDateChanged="MinDate_SelectedDateChanged"/>
                     <DatePicker x:Name="MaxDate" Margin="15 5 15 5" SelectedDateChanged="MaxDate_SelectedDateChanged"/>
@@ -70,7 +70,7 @@
         </Grid>
 
         <Border Grid.Column="0" Grid.Row="1" BorderBrush="Black" BorderThickness="10" Margin="20" CornerRadius="2.5" MinWidth="100" Background="White">
-            <StackPanel>
+            <StackPanel x:Name="DataPanel">
                 <Grid>
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*"></ColumnDefinition>

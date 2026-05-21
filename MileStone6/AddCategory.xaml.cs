@@ -1,7 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Windows;
-using Calendar;
+﻿using System.Windows;
+using System.Windows.Media;
+
 namespace MileStone6Presenter
 {
     public partial class AddCategory : Window, ViewInterface
@@ -9,13 +8,13 @@ namespace MileStone6Presenter
         public Presenter p;
         public AddEvent sourceEventWindow = null;
         private string _databasepath;
-
-        public AddCategory(AddEvent sourceEventWindow, Presenter presFromEvents, string databasePath)
+        private Color[] _colorScheme;
+        public AddCategory(AddEvent sourceEventWindow, Presenter presFromEvents, string databasePath, Color[] colorScheme)
         {
             InitializeComponent();
             p = presFromEvents;
             _databasepath = databasePath;
-            
+            _colorScheme = colorScheme;
             if (sourceEventWindow != null)
             {
                 
@@ -29,6 +28,10 @@ namespace MileStone6Presenter
             }
 
             CategoryTypes.ItemsSource = p.GetCategoryTypeNames();
+
+            grid.Background = new SolidColorBrush(colorScheme[0]);
+            Panel.Background = new SolidColorBrush(colorScheme[1]);
+            Submit.Background = new SolidColorBrush(colorScheme[2]);
         }
 
 
@@ -83,7 +86,7 @@ namespace MileStone6Presenter
             }
             else
             {
-                MainWindow mw = new MainWindow(_databasepath);
+                MainWindow mw = new MainWindow(_colorScheme, _databasepath);
                 mw.Show();
                 this.Close();
             }
