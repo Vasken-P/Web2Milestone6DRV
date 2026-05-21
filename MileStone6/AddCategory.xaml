@@ -6,7 +6,7 @@
         xmlns:local="clr-namespace:MileStone6Presenter"
         mc:Ignorable="d"
         Title="Window1" Height="400" Width="800" MinHeight="400" MinWidth="600">
-    <Grid Background="LightSteelBlue">
+    <Grid x:Name="grid">
         <Button Click="CancelButton_CLicked" Content="Return/Cancel" Background="NavajoWhite" HorizontalAlignment="Left" VerticalAlignment="Top" Padding="10px" FontSize="20" BorderBrush="Crimson" BorderThickness="5"></Button>
         <Button x:Name="CloseButton" Background="DarkOrange" Content="X" Width="55" Height="55" VerticalAlignment="Top" HorizontalAlignment="Right" FontSize="20"  Click="ToLeaveButton_Clicked" BorderBrush="Black" BorderThickness="5"></Button>
 
@@ -14,7 +14,7 @@
             <Border BorderBrush="Black" BorderThickness="5" HorizontalAlignment="Center" CornerRadius="2.5">
                 <TextBlock Text="Fill out and submit!" Padding="10px" FontSize="20" HorizontalAlignment="Center" Background="White" ></TextBlock>
             </Border>
-            <GroupBox Background="PaleGreen" MinWidth="150" Margin="10" Width="500">
+            <GroupBox x:Name="Panel" MinWidth="150" Margin="10" Width="500">
                 <StackPanel>
                     <TextBlock Margin="10" FontSize="25">Add A Category</TextBlock>
                     <Grid>
@@ -35,7 +35,7 @@
                         <TextBlock FontSize="25" Grid.Row="2" Margin="15">Type:</TextBlock>
                         <ComboBox x:Name="CategoryTypes" Grid.Column="1" Grid.Row="2" Margin="10" FontSize="15"  VerticalContentAlignment="Center"></ComboBox>
                         <TextBox x:Name="ErrorBox" IsHitTestVisible="False" Background="White" Grid.Row="4"  FontSize="10" TextWrapping="Wrap" Margin="10" Width="200" Padding="2"></TextBox>
-                        <Button x:Name="Submit" Background="LightBlue" Grid.Row="3" Grid.Column="1" FontSize="20" Margin="10" Width="200" Padding="10" Click="Submit_Click">Add</Button>
+                        <Button x:Name="Submit" Grid.Row="3" Grid.Column="1" FontSize="20" Margin="10" Width="200" Padding="10" Click="Submit_Click">Add</Button>
                     </Grid>
                 </StackPanel>
             </GroupBox>

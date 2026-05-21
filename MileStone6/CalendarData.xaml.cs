@@ -3,6 +3,7 @@ using Microsoft.Win32;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
+using System.Windows.Media;
 
 namespace MileStone6Presenter
 {
@@ -13,11 +14,14 @@ namespace MileStone6Presenter
     {
         private Presenter p;
         private string _databasePath;
+        Color[] _colorScheme = new Color[3];
 
-        public CalendarData(Presenter presenter, string databasePath)
-        {
+        public CalendarData(Presenter presenter, string databasePath, Color[] colorScheme)
+        {           
             InitializeComponent();
+
             _databasePath = databasePath;
+            _colorScheme = colorScheme;
             p = presenter;
 
             CategorySelector.ItemsSource = p.GetCategoryNames();
@@ -25,11 +29,17 @@ namespace MileStone6Presenter
             CategorySelector.SelectedIndex = -1;
 
             SetUpDataGrid();
+            DisplayGrid.Background = new SolidColorBrush(colorScheme[0]);
+            DataPanel.Background = new SolidColorBrush(colorScheme[1]);
+            FilterPanel.Background = new SolidColorBrush(colorScheme[1]);
+            DataPanel.Background = new SolidColorBrush(colorScheme[1]);
+            SummaryPanel.Background = new SolidColorBrush(colorScheme[1]);
+            NewEventButton.Background = new SolidColorBrush(colorScheme[2]);
         }
 
         private void ToAddEventButton_Click(object sender, RoutedEventArgs e)
         {
-            AddEvent w = new AddEvent(this, p, _databasePath);
+            AddEvent w = new AddEvent(this, p, _databasePath, _colorScheme);
             w.Show();
             this.Close();
         }
@@ -47,13 +57,6 @@ namespace MileStone6Presenter
                 this.Close();
                 return;
             }
-        }
-
-        public void ConveniantAddCatButton_Click()
-        {
-            DisplayGrid.IsHitTestVisible = false;
-            AddEvent w = new AddEvent(this, p, _databasePath);
-            w.Show();
         }
 
         // General
@@ -125,13 +128,13 @@ namespace MileStone6Presenter
         public void ConveniantAddEventButton_Click(object sender, RoutedEventArgs e)
         {
             DisplayGrid.IsHitTestVisible = false;
-            AddEvent w = new AddEvent(this, p, _databasePath);
+            AddEvent w = new AddEvent(this, p, _databasePath, _colorScheme);
             w.Show();
         }
 
         private void CancelButton_CLicked(object sender, RoutedEventArgs e)
         {
-            MainWindow mw = new MainWindow(_databasePath);
+            MainWindow mw = new MainWindow(_colorScheme, _databasePath);
             mw.Show();
             this.Close();
         }

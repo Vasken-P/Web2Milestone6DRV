@@ -1,5 +1,7 @@
 ﻿using Microsoft.Win32;
+using System.Diagnostics;
 using System.Windows;
+using System.Windows.Media;
 
 namespace MileStone6Presenter
 {
@@ -10,6 +12,7 @@ namespace MileStone6Presenter
     {
         private Presenter _presenter;
         private string _databasePath = "";
+        private Color[] ColorScheme = { Colors.LightSteelBlue, Colors.IndianRed, Colors.PaleGreen };
 
         public MainWindow()
         {
@@ -35,12 +38,22 @@ namespace MileStone6Presenter
                 }
             }
             _presenter = new Presenter(this, _databasePath);
+
+            PrimaryColor.Fill = new SolidColorBrush(ColorScheme[0]);
+            SecondaryColor.Fill = new SolidColorBrush(ColorScheme[1]);
+            ComplementaryColor.Fill = new SolidColorBrush(ColorScheme[2]);
+
+            Page.Background = new SolidColorBrush(ColorScheme[0]);
+            AddEventButton.Background = new SolidColorBrush(ColorScheme[1]);
+            AddCategoryButton.Background = new SolidColorBrush(ColorScheme[1]);
+            ViewCalendarButton.Background = new SolidColorBrush(ColorScheme[2]);
+
         }
-        public MainWindow(string? databasepath = "")
+        public MainWindow(Color[] colorScheme, string? databasepath = "")
         {
             InitializeComponent();
             _databasePath = databasepath;
-
+            ColorScheme = colorScheme;
             while (_databasePath == "")
             {
                 // First time setup logic
@@ -62,6 +75,16 @@ namespace MileStone6Presenter
                 }
             }
             _presenter = new Presenter(this, _databasePath);
+
+            //fill in color indicators
+            Page.Background = new SolidColorBrush(ColorScheme[0]);
+            AddEventButton.Background = new SolidColorBrush(ColorScheme[1]);
+            AddCategoryButton.Background = new SolidColorBrush(ColorScheme[1]);
+            ViewCalendarButton.Background = new SolidColorBrush(ColorScheme[2]);
+
+            PrimaryColor.Fill = new SolidColorBrush(ColorScheme[0]);
+            SecondaryColor.Fill = new SolidColorBrush(ColorScheme[1]);
+            ComplementaryColor.Fill = new SolidColorBrush(ColorScheme[2]);
         }
 
         private void ToLeaveButton_Clicked(object sender, RoutedEventArgs e)
@@ -146,34 +169,131 @@ namespace MileStone6Presenter
             MessageBox.Show("You have unsaved changes.", "Warning", MessageBoxButton.OK, MessageBoxImage.Warning);
         }
 
-        public void ToCategoryWindowFromEvents()
-        {
-            // Implementing missing interface method
-            AddCategory w = new AddCategory(null, null, _databasePath);
-            w.Show();
-            this.Close();
-        }
-
         private void ToAddCategoryButton_Click(object sender, RoutedEventArgs e)
         {
             // Fixed: Removed duplicate variable declaration from merge
-            AddCategory w = new AddCategory(null, _presenter, _databasePath);
+            AddCategory w = new AddCategory(null, _presenter, _databasePath, ColorScheme);
             w.Show();
             this.Close();
         }
 
         private void ToAddEventButton_Click(object sender, RoutedEventArgs e)
         {
-            AddEvent w = new AddEvent(null, _presenter, _databasePath);
+            AddEvent w = new AddEvent(null, _presenter, _databasePath, ColorScheme);
             w.Show();
             this.Close();
         }
 
-        public void ToViewCalendarButton_Click(object sender, RoutedEventArgs e)
+        private void ToViewCalendarButton_Click(object sender, RoutedEventArgs e)
         {
-            CalendarData w = new CalendarData(_presenter, _databasePath);
+            CalendarData w = new CalendarData(_presenter, _databasePath, ColorScheme);
             w.Show();
             this.Close();
+        }
+
+        private void PrimaryColorInput_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            try
+            {
+                ColorScheme[0] = (Color)ColorConverter.ConvertFromString(PrimaryColorInput.Text);
+                PrimaryColor.Fill = new SolidColorBrush(ColorScheme[0]);
+
+                Page.Background = new SolidColorBrush(ColorScheme[0]);
+
+                PatternSelector.SelectedIndex = -1; // Reset pattern selector to avoid confusion
+            }
+            catch
+            {
+                Debug.WriteLine("Invalid/Incomplete color input for primary color.");
+            }
+        }
+
+        private void SecondaryColorInput_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            try
+            {
+                ColorScheme[1] = (Color)ColorConverter.ConvertFromString(SecondaryColorInput.Text);
+                SecondaryColor.Fill = new SolidColorBrush(ColorScheme[1]);
+
+                AddEventButton.Background = new SolidColorBrush(ColorScheme[1]);
+                AddCategoryButton.Background = new SolidColorBrush(ColorScheme[1]);
+
+                PatternSelector.SelectedIndex = -1; // Reset pattern selector to avoid confusion
+            }
+            catch
+            {
+                Debug.WriteLine("Invalid/Incomplete color input for secondary color.");
+            }
+        }
+
+        private void ComplementaryColorInput_TextChanged(object sender, System.Windows.Controls.TextChangedEventArgs e)
+        {
+            try
+            {
+                ColorScheme[2] = (Color)ColorConverter.ConvertFromString(ComplementaryColorInput.Text);
+                ComplementaryColor.Fill = new SolidColorBrush(ColorScheme[2]);
+
+                ViewCalendarButton.Background = new SolidColorBrush(ColorScheme[2]);
+
+                PatternSelector.SelectedIndex = -1; // Reset pattern selector to avoid confusion
+            }
+            catch
+            {
+                Debug.WriteLine("Invalid/Incomplete color input for complementary color.");
+            }
+        }
+
+        private void OptionsButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (OptionsPanel.Visibility == Visibility.Visible)
+            {
+                OptionsPanel.Visibility = Visibility.Hidden;
+            }
+            else
+            {
+                OptionsPanel.Visibility = Visibility.Visible;
+            }
+        }
+
+        private void SetTheme()
+        {
+            PrimaryColor.Fill = new SolidColorBrush(ColorScheme[0]);
+            SecondaryColor.Fill = new SolidColorBrush(ColorScheme[1]);
+            ComplementaryColor.Fill = new SolidColorBrush(ColorScheme[2]);
+
+            Page.Background = new SolidColorBrush(ColorScheme[0]);
+            AddEventButton.Background = new SolidColorBrush(ColorScheme[1]);
+            AddCategoryButton.Background = new SolidColorBrush(ColorScheme[1]);
+            ViewCalendarButton.Background = new SolidColorBrush(ColorScheme[2]);
+        }
+
+        private void PatternSelector_SelectionChanged(object sender, System.Windows.Controls.SelectionChangedEventArgs e)
+        {
+            switch (PatternSelector.SelectedIndex)
+            {
+                case 0: // Default
+                    ColorScheme = [Colors.LightSteelBlue, Colors.IndianRed, Colors.LightGreen];
+                    SetTheme();
+                    break;
+
+                case 1: // Light
+                    ColorScheme = [Colors.White, Colors.SteelBlue, Colors.IndianRed];
+                    SetTheme();
+                    break;
+                
+                case 2: // Dark
+                    ColorScheme = [ Colors.Black, Colors.DarkSlateBlue, Colors.Tan ];
+                    SetTheme();
+                    break;
+                
+                case 3: // LeBeau
+                    ColorScheme = [ Colors.Black, Colors.Violet, Colors.SaddleBrown];
+                    SetTheme();
+                    break;
+                
+                default:
+                    return; // No change if invalid index
+            }
         }
     }
 }

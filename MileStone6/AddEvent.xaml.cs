@@ -1,4 +1,6 @@
 ﻿using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Media;
 
 namespace MileStone6Presenter
 {
@@ -11,11 +13,14 @@ namespace MileStone6Presenter
         private string _databasePath;
         private Presenter p;
         public CalendarData sourceDisplayWindow = null;
+        Color[] _colorScheme = new Color[3];
 
 
-        public AddEvent(CalendarData sourceEventWindow, Presenter presFromEvents, string databasePath)
+        public AddEvent(CalendarData sourceEventWindow, Presenter presFromEvents, string databasePath, Color[] colorScheme)
         {
             InitializeComponent();
+            _databasePath = databasePath;
+            _colorScheme = colorScheme;
             p = presFromEvents;
 
             if (sourceEventWindow != null)
@@ -30,6 +35,10 @@ namespace MileStone6Presenter
 
             // Set default date picker value
             eventDate.SelectedDate = DateTime.ParseExact(defaultDate, "dd-MM-yyyy", System.Globalization.CultureInfo.InvariantCulture);
+
+            EventGrid.Background = new SolidColorBrush(colorScheme[0]);
+            Panel.Background = new SolidColorBrush(colorScheme[1]);
+            Submit.Background = new SolidColorBrush(colorScheme[2]);
         }
 
         public void ShowMessage(string message)
@@ -113,7 +122,7 @@ namespace MileStone6Presenter
         {
             if (sourceDisplayWindow == null)
             {
-                MainWindow mw = new MainWindow(_databasePath);
+                MainWindow mw = new MainWindow(_colorScheme, _databasePath);
                 mw.Show();
                 this.Close();
             }
@@ -156,7 +165,7 @@ namespace MileStone6Presenter
         private void ConveniantAddCatButton_Click(object sender, RoutedEventArgs e)
         {
             EventGrid.IsHitTestVisible = false;
-            AddCategory w = new AddCategory(this, p, _databasePath);
+            AddCategory w = new AddCategory(this, p, _databasePath, _colorScheme);
             w.Show();
         }
 
