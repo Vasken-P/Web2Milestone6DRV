@@ -109,6 +109,21 @@ namespace MileStone6Presenter
         //========================
         // EVENT
         //========================
+
+        /// <summary>
+        /// gets a filtered list of events to dispay in the view
+        /// </summary>
+        /// <example>
+        /// <code>
+        /// <![CDATA[
+        /// List<Event> list = p.GetEventsList(MinDate.SelectedDate, MaxDate.SelectedDate, CategorySelector.SelectedIndex + 1);        
+        /// ]]>
+        /// </code>
+        /// </example>
+        /// <param name="MinDate">The minimum date for filtering events.</param>
+        /// <param name="MaxDate">The maximum date for filtering events.</param>
+        /// <param name="SeekedCategoryName">The category ID to filter events by.</param>
+        /// <returns>A list of events that match the specified criteria.</returns>
         public List<Event> GetEventsList(DateTime? MinDate, DateTime? MaxDate, int SeekedCategoryName = -1)
         {
             List<Event> allEvents = _calendar.events.List();
