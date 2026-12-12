@@ -1,23 +1,77 @@
-﻿<Window x:Class="MileStone6.MainWindow"
+﻿<Window x:Class="MileStone6Presenter.MainWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        xmlns:local="clr-namespace:MileStone6"
+        xmlns:local="clr-namespace:MileStone6Presenter"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid Background="SteelBlue">
+        Title="MainWindow" Height="450" Width="800" MinHeight="450" MinWidth="400">
+
+    <Grid x:Name="Page">
+
         <Grid.RowDefinitions>
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="*"></RowDefinition>
         </Grid.RowDefinitions>
+
+        <Button Background="DarkOrange" Content="X" Width="50" Height="50" Padding="10" Margin="10" VerticalAlignment="Top" HorizontalAlignment="Right" FontSize="20"  Click="ToLeaveButton_Clicked"></Button>
+        <Button Background="Gray" Width="50" Height="50" Margin="10" Padding="0 -22 0 0" Content="=" FontSize="60" HorizontalContentAlignment="Center" VerticalAlignment="Top" HorizontalAlignment="Left" Click="OptionsButton_Click"></Button>
+
+        <Border x:Name="OptionsPanel" Grid.RowSpan="3" HorizontalAlignment="Left" Width="200" Margin="-5 60 0 0" BorderBrush="Black" BorderThickness="5" CornerRadius="2.5" Visibility="Visible">
+            <StackPanel Background="White">
+                <TextBlock Text="Visual Customising" HorizontalAlignment="Center" FontSize="15"></TextBlock>
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                        <RowDefinition Height="*"></RowDefinition>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.25*"></ColumnDefinition>
+                        <ColumnDefinition Width=".2*"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBlock Grid.Row="0" Grid.Column="0" Margin="5" Text="Primary:" FontSize="12" TextAlignment="Center"></TextBlock>
+                    <Border Grid.Row="0" Grid.Column="1" Width="10" Height="10" BorderThickness="2" BorderBrush="Black">
+                        <Rectangle x:Name="PrimaryColor"></Rectangle>
+                    </Border>
+                    <TextBox x:Name="PrimaryColorInput" Background="PapayaWhip" Grid.Row="0" Grid.Column="2" Margin="0 5 5 5" TextChanged="PrimaryColorInput_TextChanged"></TextBox>
+
+                    <TextBlock Grid.Row="1" Grid.Column="0" Margin="5" Text="Secondary:" FontSize="12" TextAlignment="Center"></TextBlock>
+                    <Border Grid.Row="1" Grid.Column="1" Width="10" Height="10" BorderThickness="2" BorderBrush="Black">
+                        <Rectangle x:Name="SecondaryColor"></Rectangle>
+                    </Border>
+                    <TextBox x:Name="SecondaryColorInput" Background="PapayaWhip" Grid.Row="1" Grid.Column="2" Margin="0 5 5 5" TextChanged="SecondaryColorInput_TextChanged"></TextBox>
+
+                    <TextBlock Grid.Row="2" Grid.Column="0" Margin="5" Text="Complementary:" FontSize="12" TextAlignment="Center"></TextBlock>
+                    <Border Grid.Row="2" Grid.Column="1" Width="10" Height="10" BorderThickness="2" BorderBrush="Black">
+                        <Rectangle x:Name="ComplementaryColor"></Rectangle>
+                    </Border>
+                    <TextBox x:Name="ComplementaryColorInput" Background="PapayaWhip" Grid.Row="2" Grid.Column="2" Margin="0 5 5 5" TextChanged="ComplementaryColorInput_TextChanged"/>
+                </Grid>
+
+                <TextBox Text="Presets" FontSize="15" Margin="-4 10" Background="LightGray" HorizontalAlignment="Stretch" TextAlignment="Center" BorderBrush="Black" BorderThickness="4"></TextBox>
+                <ComboBox x:Name="PatternSelector" Margin="10 0" FontSize="12" VerticalContentAlignment="Center" MaxDropDownHeight="75" SelectionChanged="PatternSelector_SelectionChanged">
+                    <ComboBoxItem Content="Corner"></ComboBoxItem>
+                    <ComboBoxItem Content="Light"></ComboBoxItem>
+                    <ComboBoxItem Content="Dark"></ComboBoxItem>
+                    <ComboBoxItem Content="Le Beau"></ComboBoxItem>
+                </ComboBox>
+            </StackPanel>
+        </Border>
+
+
         <StackPanel Margin="20">
-            <TextBox Padding="10" Text="Welcome to your own Calendar App" TextAlignment="Center" Width=" 200" Height="75" FontSize="20" TextWrapping="Wrap"></TextBox>
+            <TextBox  Text="Welcome to your Calendar" TextAlignment="Center" Width=" 250" Height="40" FontSize="15" TextWrapping="Wrap" VerticalContentAlignment="Center"></TextBox>
             <TextBox Text="Where to?" TextAlignment="Center" Width=" 100" Height=" 25" FontSize="15" TextWrapping="Wrap"></TextBox>
+
         </StackPanel>
-        <Button Background="IndianRed" Padding="10" Content="Add Event" Width=" 200" Height="75" FontSize="20" Grid.Row="1"></Button>
-        <Button Background="PaleGreen" Padding="10" Content="Add Category" Width=" 200" Height="75" FontSize="20" Grid.Row="2" Click="ToAddCategoryButton_Click"></Button>
+        <Button x:Name="AddEventButton" Padding="10" Content="Add Event" Width=" 200" Height="75" FontSize="20" Grid.Row="1" Click="ToAddEventButton_Click"></Button>
+        <Button x:Name="AddCategoryButton" Padding="10" Content="Add Category" Width=" 200" Height="75" FontSize="20" Grid.Row="2" Click="ToAddCategoryButton_Click"></Button>
+        <Button x:Name="ViewCalendarButton" Padding="10" Content="View Calendar" Width=" 200" Height="75" FontSize="20" Grid.Row="3" Click="ToViewCalendarButton_Click"></Button>
 
     </Grid>
 </Window>

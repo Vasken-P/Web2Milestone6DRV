@@ -1,0 +1,94 @@
+﻿<Window x:Class="MileStone6Presenter.CalendarData"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:MileStone6Presenter"
+        mc:Ignorable="d"
+        Title="MainWindow" MinHeight="506" MinWidth="900">
+
+    <Grid x:Name="DisplayGrid">
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="1*"></RowDefinition>
+            <RowDefinition Height="3*"></RowDefinition>
+        </Grid.RowDefinitions>
+
+        <Grid>
+
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+                <RowDefinition Height="*"></RowDefinition>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1.5*"></ColumnDefinition>
+                <ColumnDefinition Width="*"></ColumnDefinition>
+                <ColumnDefinition Width="1.5*"></ColumnDefinition>
+            </Grid.ColumnDefinitions>
+            
+            
+            <Border Grid.Column="1" BorderBrush="Black" BorderThickness="5" CornerRadius="2.5">
+                <TextBlock Text="Your Calendar" TextAlignment="Center" FontSize="15" TextWrapping="Wrap" Background="White" Grid.Column="1"/>
+            </Border>
+            
+            <Border Grid.Column="1" Grid.Row="1" BorderBrush="Black" BorderThickness="5" CornerRadius="2.5" Margin="15 0 15 10" >
+                <TextBlock  Text="Filtering section" TextAlignment="Center" FontSize="12" TextWrapping="Wrap" Background="White"/>
+
+            </Border>
+            
+            <Border Grid.Column="0" Grid.RowSpan="3" BorderBrush="Black" BorderThickness="5" HorizontalAlignment="Center"  Margin="135 10,0,0" CornerRadius="2.5" MinWidth="130" Width="130">
+                <StackPanel x:Name="SummaryPanel" Background="White">
+                    <TextBlock Text="Summary" TextAlignment="Center" FontSize="12" TextWrapping="Wrap" Margin="0 0 0 5"/>
+                    <CheckBox x:Name="CategorySummary" Content="By Caegory" FontSize="15" HorizontalAlignment="Center"/>
+                    <CheckBox x:Name="MonthSummary" Content="By Month" FontSize="15" HorizontalAlignment="Center" Margin="-10 10 0 0"/>
+                </StackPanel>
+            </Border>
+
+            <Button x:Name="NewEventButton" Content="New Event" FontSize="15"  Padding="10 0" Grid.Row="2" Grid.Column="1" MinWidth="75" BorderBrush="Black" BorderThickness="3" HorizontalAlignment="Center" Click="ConveniantAddEventButton_Click"></Button>
+
+            <Border Grid.Column="2" Grid.RowSpan="4" BorderBrush="Black" BorderThickness="5" Margin="50 10 50 -10" CornerRadius="2.5">
+                <StackPanel x:Name="FilterPanel" Grid.RowSpan="4" Background="White">
+                    <TextBlock Text="Filter" TextAlignment="Center" FontSize="12" TextWrapping="Wrap" Margin="0 0 0 5"/>
+                    <DatePicker x:Name="MinDate" Margin="15 0" SelectedDateChanged="MinDate_SelectedDateChanged"/>
+                    <DatePicker x:Name="MaxDate" Margin="15 5 15 5" SelectedDateChanged="MaxDate_SelectedDateChanged"/>
+
+                    <Grid Margin="20 0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition></ColumnDefinition>
+                            <ColumnDefinition></ColumnDefinition>
+                        </Grid.ColumnDefinitions>
+                        <CheckBox x:Name="CategoryFilteerToggle" Checked="CategoryFilteerToggle_Checked" Unchecked="CategoryFilteerToggle_Unchecked"/>
+                        <ComboBox x:Name="CategorySelector" VerticalContentAlignment="Center" Margin="20 0 -5 0" Height="15" Grid.ColumnSpan="2" IsEnabled="False" MaxDropDownHeight="50" SelectionChanged="CategorySelector_SelectionChanged"></ComboBox>
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <Button Click="CancelButton_CLicked" Content="Return/Cancel" FontSize="20" Background="NavajoWhite" BorderBrush="Black" BorderThickness="5" HorizontalAlignment="Left"></Button>
+            <Button Click="ToLeaveButton_Clicked" x:Name="CloseButton" Content="X"  FontSize="20" Grid.Column="2" Width="40" Background="DarkOrange" BorderBrush="Black" BorderThickness="5" HorizontalAlignment="Right"></Button>
+
+        </Grid>
+
+        <Border Grid.Column="0" Grid.Row="1" BorderBrush="Black" BorderThickness="10" Margin="20" CornerRadius="2.5" MinWidth="100" Background="White">
+            <StackPanel x:Name="DataPanel">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                        <ColumnDefinition Width="*"></ColumnDefinition>
+                        <ColumnDefinition Width="6*"></ColumnDefinition>
+                    </Grid.ColumnDefinitions>
+                    <Button Content="Select Calendar" Background="Wheat" Margin="0 0 5 0"></Button>
+                    <Button Content="Create Calendar" Grid.Column="1" Margin="5 0" Background="Azure"></Button>
+                    <Button Content="Scrap Calendar" Grid.Column="2" Margin="5 0" Background="LightPink"></Button>
+
+                </Grid>
+                <DataGrid Name="EventDataGrid" AutoGenerateColumns="False" FontSize="12">
+                </DataGrid>
+            </StackPanel>
+
+            
+        </Border>
+
+    </Grid>
+</Window>
